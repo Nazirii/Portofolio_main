@@ -1,21 +1,22 @@
-/* loading screen: NAZIRI fills with progress while five colour bars rise; then the bars cover the screen and lift away,
-   the same move as the hero → About curtain. loader.js removes it. */
-.ld { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; color: var(--ink);
-  background: var(--bg) radial-gradient(rgb(22 25 28 / .09) 1.3px, transparent 1.6px) 0 0 / 20px 20px;
-  transition: translate .65s cubic-bezier(.7, 0, .25, 1); animation: ld-bail 0s linear 18s forwards; }
+/* loading screen: NAZIRI fills and a ring closes with progress; then the screen shrinks into a circle, an orange rim
+   trailing it, and the hero is left behind. loader.js removes it. */
+.ld { position: fixed; inset: 0; z-index: 1000; color: var(--ink); animation: ld-bail 0s linear 18s forwards; }
 @keyframes ld-bail { to { visibility: hidden; } }   /* if the script never runs, the page still shows */
-.ld__mid { display: grid; justify-items: center; gap: 10px; margin-bottom: 8vh; }
+.ld__rim, .ld__face { position: absolute; inset: 0; clip-path: circle(76% at 50% 50%); transition: clip-path .85s cubic-bezier(.7, 0, .25, 1); }
+.ld__rim { background: var(--signal); transition-delay: .06s; }
+.ld__face { display: grid; place-content: center; justify-items: center; gap: 26px; background: var(--bg) radial-gradient(rgb(22 25 28 / .09) 1.3px, transparent 1.6px) 0 0 / 20px 20px; }
+.ld.is-gone { pointer-events: none; }
+.ld.is-gone :is(.ld__rim, .ld__face) { clip-path: circle(0% at 50% 50%); }
 .ld__name { display: grid; margin: 0; font-size: clamp(84px, 20vw, 260px); font-weight: 850; font-stretch: 62%; font-variation-settings: "wdth" 62; line-height: .9; letter-spacing: -.005em; }
 .ld__name span { grid-area: 1 / 1; }
 .ld__name span:first-child { color: transparent; -webkit-text-stroke: 2px var(--ink); }
 .ld__fill { color: var(--signal); clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); transition: clip-path .35s var(--ease-out); }
-.ld__pct { margin: 0; font-size: clamp(16px, 1.4vw, 22px); font-weight: 600; font-variant-numeric: tabular-nums; }
-.ld__bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
-.ld__bars i { background: var(--c); transform: translateY(calc(100% - var(--h, 0px))); transition: transform .4s cubic-bezier(.65, 0, .25, 1); transition-delay: var(--d, 0s); }
-.ld.is-full .ld__bars i { transform: none; }
-.ld.is-gone { translate: 0 -101%; }
-/* while loading: no scrolling, and the hero holds its entrance so it plays as the screen lifts */
+.ld__ring { position: relative; display: grid; place-items: center; width: clamp(68px, 6vw, 92px); aspect-ratio: 1; margin: 0; font-size: clamp(17px, 1.4vw, 22px); font-variant-numeric: tabular-nums; }
+.ld__ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 6; }
+.ld__track { stroke: rgb(22 25 28 / .13); }
+.ld__arc { stroke: var(--signal); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--n, 0)); transition: stroke-dashoffset .35s var(--ease-out); }
+/* while loading: no scrolling, and the hero holds its entrance so it plays as the circle closes */
 html.loading { overflow: hidden; }
 html.loading .kh-name i { transform: translateY(108%) !important; transition: none !important; }
 html.loading .kh-rise { opacity: 0 !important; translate: 0 18px !important; transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .ld, .ld__bars i, .ld__fill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ld__rim, .ld__face, .ld__fill, .ld__arc { transition: none; } }

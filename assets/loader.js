@@ -3,7 +3,6 @@
 // is ready, after HARD no matter what; whatever is left keeps downloading behind the page.
 (() => {
   const root = document.documentElement, ld = document.getElementById("ld"), pct = document.getElementById("ldPct");
-  const bars = [...ld.querySelectorAll(".ld__bars i")];
   const MIN = 700, SOFT = 4500, HARD = 10000, start = Date.now();
   let total = 0, done = 0, topLeft = Infinity, shown = 0, finished = false, timer = 0, later = [];
 
@@ -13,7 +12,7 @@
     shown = Math.max(shown, total ? .12 + real * .88 : Math.min(.12, (Date.now() - start) / 12000));
     pct.textContent = Math.round(shown * 100);
     ld.style.setProperty("--p", (shown * 100).toFixed(1) + "%");
-    bars.forEach((b, i) => { b.style.setProperty("--h", Math.min(1, Math.max(0, shown * 5 - i)) * 13 + "vh"); });
+    ld.style.setProperty("--n", (shown * 100).toFixed(1));
   };
 
   const startRest = () => { later.forEach((img) => { img.loading = "eager"; }); later = []; };
@@ -23,15 +22,11 @@
     finished = true; clearInterval(timer); startRest();
     shown = 1; total = done = 1; paint();
     setTimeout(() => {
-      bars.forEach((b, i) => { b.style.setProperty("--d", i * .04 + "s"); });
-      ld.classList.add("is-full");
-      setTimeout(() => {
-        root.classList.remove("loading");
-        ld.classList.add("is-gone");
-        window.loadBuildsNow?.();   // the card animations' pictures follow in the background
-        setTimeout(() => ld.remove(), 700);
-      }, 480);
-    }, Math.max(150, MIN - (Date.now() - start)));
+      root.classList.remove("loading");   // the hero's own entrance plays while the circle closes over it
+      ld.classList.add("is-gone");
+      window.loadBuildsNow?.();   // the card animations' pictures follow in the background
+      setTimeout(() => ld.remove(), 1050);
+    }, Math.max(380, MIN - (Date.now() - start)));   // long enough to see the ring close
   }
 
   function wait(weight, isTop, run) {
