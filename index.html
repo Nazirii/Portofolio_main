@@ -1980,5 +1980,11 @@ window.nearBuilds = new Promise((done) => {
 <script src="assets/achv.js"></script>
 <script src="assets/footer.js"></script>
 <script src="assets/soon.js"></script>
+<script>
+// Off the clock: once the first screen is in, fetch its photos in the background so they are there on arrival
+addEventListener("load", () => setTimeout(() => {
+  document.querySelectorAll("#life img[loading=lazy]").forEach((img) => { img.loading = "eager"; });
+}, 1500));
+</script>
 </body>
 </html>
