@@ -1,0 +1,53 @@
+/* Offline: one coloured card per community, stacking as you scroll (markup is built in porto.html) */
+#offline { padding-top: 0; }
+.ofs { margin-inline: calc(var(--gut) * -1); }
+.ofs h2 { margin: 0; font-weight: 850; font-stretch: 62%; font-variation-settings: "wdth" 62; text-transform: uppercase; line-height: .86; }
+.ofs__head { padding: 12svh var(--gut) 6svh; text-align: center; }
+.ofs__head h2 { font-size: clamp(56px, 9vw, 150px); }
+.ofs__head h2 em { font-style: normal; color: var(--signal); }
+.ofc { position: sticky; top: calc(84px + var(--i) * 14px); display: grid; grid-template-columns: 1fr 1.15fr; gap: 4vw; height: min(70svh, 640px); margin: 0 var(--gut) 14svh; padding: clamp(24px, 4vw, 64px); border-radius: 32px; background: var(--c); color: var(--t); overflow: hidden; box-shadow: 0 -14px 34px -22px rgb(0 0 0 / .5); }
+.ofc--komatik { --c: #5a606b; --t: #fff; } .ofc--gdgoc { --c: #ffbe2e; --t: #16191c; } .ofc--assets { --c: #0d7c5f; --t: #fff; }
+.ofc--ted { --c: #13275c; --t: #fff; } .ofc--praktikum { --c: #c9b6ff; --t: #16191c; } .ofc--trpl { --c: #16191c; --t: #fbfbf8; }
+.ofc__txt { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 16px; }
+/* logo sizes are set one by one so they carry the same visual weight */
+.ofc__logo { display: block; width: clamp(200px, 22vw, 320px); height: auto; max-width: 100%; }
+.ofc--gdgoc .ofc__logo { width: auto; height: clamp(76px, 15svh, 132px); }
+.ofc--trpl .ofc__logo { width: auto; height: clamp(84px, 16svh, 140px); }
+/* KOMATIK: the white lockup as it appears on their DMAI poster */
+.ofc__mark { display: flex; align-items: center; gap: 16px; }
+.ofc__mark img { width: clamp(64px, 6vw, 86px); height: auto; filter: brightness(0) invert(1); }
+.ofc__mark span { font-family: "Jakarta", var(--display); line-height: 1.15; }
+.ofc__mark b { display: block; font-weight: 700; font-size: clamp(30px, 3.2vw, 48px); letter-spacing: -.01em; }
+.ofc__mark small { display: block; font-size: clamp(12px, 1.18vw, 18px); font-weight: 500; }
+/* the logo files are white: turn them black on the light cards */
+:is(.ofc--gdgoc, .ofc--praktikum) .ofc__logo { filter: brightness(0); }
+.ofc--assets .ofc__logo { filter: brightness(0) invert(1); }
+.ofc h2 { font-size: clamp(48px, 6.6vw, 120px); }
+.ofc__who { margin: 0 0 10px; font-size: clamp(14px, 1.2vw, 18px); font-weight: 600; opacity: .85; }
+.ofc__say { max-width: 34ch; margin: 18px 0 0; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.45; }
+/* two prints laid diagonally; each keeps its own shape, so group photos are not cut */
+.ofc__pics { position: relative; min-height: 0; }
+.ofc__pics img { position: absolute; border: 6px solid #fbfbf8; border-radius: 4px; box-shadow: 0 20px 40px -18px rgb(0 0 0 / .55); transition: rotate .5s var(--ease-out), translate .5s var(--ease-out); }
+.ofc__pics img:first-child { left: 0; top: 2%; rotate: -4deg; }
+.ofc__pics img:last-child { right: 0; bottom: 2%; rotate: 4deg; }
+.ofc__pics img.land { width: 68%; height: auto; }
+.ofc__pics img.tall { height: 90%; width: auto; max-width: 56%; object-fit: cover; }
+.ofc:hover .ofc__pics img:first-child { rotate: -7deg; translate: -10px 0; }
+.ofc:hover .ofc__pics img:last-child { rotate: 7deg; translate: 10px 0; }
+/* three prints: two wide ones down the left, the upright one on the right */
+.ofc__pics--3 img.land:first-child, .ofc__pics--3 img.land:nth-child(2) { width: 58%; }
+.ofc__pics--3 img:nth-child(2) { left: 7%; bottom: 2%; rotate: 2deg; }
+.ofc__pics--3 img.tall:last-child { top: 9%; bottom: auto; height: 82%; max-width: 44%; rotate: 4deg; }
+/* the poster has names near its edges, so it keeps its full shape */
+.ofc--komatik .ofc__pics img.tall { height: auto; width: min(54%, 46svh); max-width: none; aspect-ratio: 4 / 5; }
+@media (max-width: 760px) {
+  .ofc { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 16px; height: 76svh; top: calc(70px + var(--i) * 10px); border-radius: 22px; }
+  .ofc__logo { width: 210px; }
+  .ofc--gdgoc .ofc__logo { width: auto; height: 68px; }
+  .ofc--trpl .ofc__logo { width: auto; height: 72px; }
+  .ofc__mark { gap: 12px; } .ofc__mark img { width: 54px; } .ofc__mark b { font-size: 28px; } .ofc__mark small { font-size: 11px; }
+  .ofc__pics img.land { width: 84%; }
+  .ofc--komatik .ofc__pics img.tall { width: min(66%, 34svh); }
+  .ofc__pics--3 img.land:first-child, .ofc__pics--3 img.land:nth-child(2) { width: 66%; }
+  .ofc__pics--3 img.tall:last-child { top: 20%; height: 62%; max-width: 46%; }
+}

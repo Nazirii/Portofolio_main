@@ -1,0 +1,43 @@
+/* footer: the headline jumps letter by letter, and four little characters watch the pointer (footer.js) */
+.foot__big .ch { display: inline-block; transition: color .2s; }
+.foot__big.in .ch { animation: ch-hop .7s var(--ease-out) backwards; animation-delay: calc(var(--i) * 55ms); }
+.foot__big .ch.hop { animation: ch-hop .6s var(--ease-out); color: #ffbe2e; }
+@keyframes ch-hop { 0% { translate: 0 0; scale: 1; } 30% { translate: 0 -.32em; scale: .94 1.1; rotate: -7deg; } 65% { translate: 0 .03em; scale: 1.08 .92; rotate: 3deg; } 100% { translate: 0 0; scale: 1; } }
+.foot__col a { transition: translate .25s var(--ease-out), color .2s; }
+.foot__col a:hover { translate: 6px 0; }
+.foot__col--r a:hover { translate: -6px 0; }
+.foot__cta .btn { clip-path: none; border-radius: 999px; padding: 15px 26px; border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); transition: translate .15s, box-shadow .15s; white-space: nowrap; }
+.foot__cta .btn:hover { translate: 0 -3px; box-shadow: 0 9px 0 var(--ink); }
+.foot__cta .btn:active { translate: 0 5px; box-shadow: 0 1px 0 var(--ink); }
+/* layout: headline, then the address as big as the card allows, then buttons and two rows of links */
+.foot .foot__inner { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "big big" "mail mail" "cta cta" "pages find"; align-content: start; row-gap: 18px; min-height: 0; padding-top: 36px; padding-bottom: clamp(130px, 14vw, 196px); }
+.foot .foot__big { grid-area: big; order: 0; font-size: clamp(48px, 6vw, 100px); }
+.foot__mail { grid-area: mail; position: relative; z-index: 3; justify-self: center; max-width: 100%; text-align: center; white-space: nowrap; font-weight: 850; font-size: clamp(38px, 9.6vw, 164px); line-height: 1; letter-spacing: -.01em; text-decoration: none; color: var(--paper); }
+.foot__mail .ch { display: inline-block; transition: color .2s; }
+.foot__mail .ch.hop { animation: ch-hop .6s var(--ease-out); color: #ffbe2e; }
+.foot__mail:hover { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.foot .foot__cta { grid-area: cta; position: static; transform: none; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; width: auto; flex-direction: row; }
+.foot__cta button.btn { font: inherit; font-weight: 700; cursor: pointer; }
+.foot .foot__col { grid-area: pages; display: flex; flex-wrap: wrap; align-items: baseline; align-content: end; gap: 6px 18px; padding-top: 26px; }
+.foot .foot__col--r { grid-area: find; justify-content: flex-end; }
+.foot__col .mono { flex-basis: 100%; }
+.pals { position: relative; z-index: 5; display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 3vw, 44px); height: 0; }
+.pal { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 10px; flex: none; width: clamp(72px, 11vw, 160px); height: clamp(70px, 10vw, 140px); padding: clamp(16px, 2vw, 30px) 0 0; border: 3px solid var(--ink); border-bottom: 0; background: var(--c); cursor: pointer; translate: 0 6px; transform-origin: 50% 100%; transition: translate .35s var(--ease-out); }
+.pal:hover { translate: 0 -12px; }
+.pal.boing { animation: pal-boing .7s var(--ease-out); }
+@keyframes pal-boing { 20% { scale: 1.2 .72; } 50% { scale: .86 1.25; translate: 0 -54px; } 75% { scale: 1.08 .94; translate: 0 0; } }
+.pal--1 { --c: #ffbe2e; border-radius: 50% 50% 0 0; }
+.pal--2 { --c: #2f62e8; border-radius: 30% 30% 0 0; height: clamp(90px, 13vw, 180px); }
+.pal--3 { --c: #c9b6ff; border-radius: 60% 40% 0 0 / 80% 60% 0 0; width: clamp(84px, 14vw, 210px); }
+.pal--4 { --c: #2bb48c; border-radius: 50% 50% 0 0 / 34% 34% 0 0; height: clamp(84px, 12vw, 164px); }
+/* eyes */
+.pal i { width: clamp(18px, 2.4vw, 34px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at calc(50% + var(--ex, 0px)) calc(50% + var(--ey, 0px)), var(--ink) 0 34%, #fff 37%); border: 2px solid var(--ink); animation: pal-blink 4.6s infinite; }
+.pal--2 i { animation-delay: -1.4s; } .pal--3 i { animation-delay: -2.9s; } .pal--4 i { animation-delay: -3.8s; }
+@keyframes pal-blink { 0%, 94%, 100% { scale: 1; } 97% { scale: 1 .1; } }
+.foot-band .pals + .colophon { position: relative; z-index: 6; margin-top: 0; background: var(--ink); border-radius: 14px; padding: 16px 20px; }
+.foot-band .pals + .colophon .mono { color: var(--paper); }
+@media (max-width: 860px) {
+  .foot .foot__inner { grid-template-columns: 1fr; grid-template-areas: "big" "mail" "cta" "pages" "find"; row-gap: 20px; }
+  .foot .foot__col, .foot .foot__col--r { justify-content: center; text-align: center; padding-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .foot__big.in .ch, .foot__big .ch.hop, .pal.boing, .pal i, .foot__mail .ch.hop { animation: none; } }

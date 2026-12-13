@@ -1,0 +1,45 @@
+/* Achievements: photo cards on a belt. Hover or tap one and it widens to show every photo (achv.js moves the belt) */
+.ach { --shot: clamp(280px, 48svh, 480px); padding: 96px 0 72px; }
+.ach-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 6px; padding-inline: var(--gut); }
+.ach-head h2 { margin: 0; font-size: clamp(48px, 7vw, 112px); line-height: .9; }
+.ach-head p { max-width: 30ch; margin: 0; font-size: 17px; color: var(--ink-2); }
+.ach ul { list-style: none; margin: 0; padding: 0; }
+.ach-belt { overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
+.ach-belt.is-drag { cursor: grabbing; }
+.ach .ach-track { display: flex; align-items: flex-start; width: max-content; will-change: transform; }
+.ach-card { flex: none; margin-right: 24px; }
+.ach-shots { display: flex; align-items: flex-end; height: var(--shot); }
+.ach-shots img { flex: none; height: 100%; width: 0; max-width: none; object-fit: cover; border-radius: 2px; opacity: 0; transition: width .6s var(--ease-out), height .6s var(--ease-out), margin .6s var(--ease-out), opacity .4s; }
+.ach-shots img:first-child { width: calc(var(--shot) * clamp(.707, var(--r), 1.15)); opacity: 1; }
+.ach-card.is-open img { width: calc(var(--h) * var(--r)); height: var(--h); opacity: 1; }
+.ach-card.is-open img + img { margin-left: 8px; }
+.ach-place { margin: 12px 0 2px; font-size: 14px; font-weight: 700; color: var(--ink-3); }
+.ach-place.is-first { color: var(--signal-ink); }
+.ach-card h3 { margin: 0; font-size: clamp(26px, 2.4vw, 38px); font-weight: 850; line-height: 1; text-transform: uppercase; }
+.ach-what { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.ach .ach-earlier { margin: 12px var(--gut) 0; }
+.ach-earlier li { display: grid; grid-template-columns: 80px 1fr auto; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.ach-earlier b { font-size: 28px; font-weight: 850; font-stretch: 62%; font-variation-settings: "wdth" 62; }
+.ach-earlier a { margin-left: 10px; font-weight: 600; white-space: nowrap; }
+/* each card is a taped photo print: tilted, hung a little unevenly, swaying; it straightens when opened */
+.ach-belt { padding: 30px 0 40px; }
+.ach-card { position: relative; padding: 12px 12px 16px; background: var(--paper); border-radius: 4px; box-shadow: 0 22px 34px -22px rgb(22 25 28 / .55), 0 2px 6px rgb(22 25 28 / .08); transform-origin: 50% 0; --tilt: -2.5deg; --drop: 0px; rotate: var(--tilt); translate: 0 var(--drop); animation: ach-sway 5s ease-in-out infinite alternate; transition: rotate .5s var(--ease-out), translate .5s var(--ease-out); }
+.ach-card:nth-child(6n+2) { --tilt: 2deg; --drop: 16px; animation-delay: -1.7s; }
+.ach-card:nth-child(6n+3) { --tilt: -1.4deg; --drop: 5px; animation-delay: -3.1s; }
+.ach-card:nth-child(6n+4) { --tilt: 2.6deg; --drop: 18px; animation-delay: -.8s; }
+.ach-card:nth-child(6n+5) { --tilt: -2deg; --drop: 2px; animation-delay: -4s; }
+.ach-card:nth-child(6n) { --tilt: 1.5deg; --drop: 12px; animation-delay: -2.4s; }
+@keyframes ach-sway { from { rotate: calc(var(--tilt) - .7deg); } to { rotate: calc(var(--tilt) + .7deg); } }
+.ach-card.is-open { z-index: 2; animation: none; rotate: 0deg; translate: 0 0; }
+.ach-card::before { content: ""; position: absolute; z-index: 1; top: -13px; left: 50%; width: 104px; height: 28px; translate: -50% 0; rotate: -3deg; background: rgb(236 214 150 / .72); }
+.ach-card:nth-child(even)::before { left: 22%; rotate: -14deg; background: rgb(255 91 31 / .62); }
+.ach-card:nth-child(3n)::before { left: 76%; rotate: 11deg; background: rgb(150 186 214 / .72); }
+/* the caption never sets the width of the frame; the photos do */
+.ach-card > :not(.ach-shots) { width: 0; min-width: 100%; padding-inline: 2px; }
+@media (max-width: 760px) {
+  .ach { --shot: 320px; }
+  .ach-card { margin-right: 14px; }
+  .ach-earlier li { grid-template-columns: 52px 1fr; }
+  .ach-earlier li span:last-child { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .ach-shots img, .ach-card { transition: none; animation: none; } }
