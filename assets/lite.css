@@ -1,0 +1,10 @@
+/* phones and tablets (html.lite): nothing is pinned or recalculated while the finger moves */
+html.lite .kh-wrap { height: 230svh; }
+html.lite .ab-anchor { top: 90svh; }
+html.lite .bi { height: 250svh; }
+html.lite .wk-show { height: auto; }
+html.lite .wk-stage { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; box-shadow: none; }
+html.lite .wk-layer { position: relative; inset: auto; order: -1; height: 100svh; border-radius: 36px 36px 0 0; box-shadow: 0 -24px 44px -22px rgb(0 0 0 / .5); will-change: auto; }
+html.lite .wk-slots { position: relative; will-change: auto; padding-top: 72px; background: var(--bg) radial-gradient(rgb(22 25 28 / .09) 1.3px, transparent 1.6px) 0 0 / 20px 20px; }
+html.lite .nav__bar { backdrop-filter: none; background: rgb(22 25 28 / .96); }
+@media (prefers-reduced-motion: reduce) { html.lite .bi { height: 100svh; } }

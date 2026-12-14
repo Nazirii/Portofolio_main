@@ -124,7 +124,7 @@
     heroP = ease(heroP, goal);
     sweep = ease(sweep, sweepGoal);
     paintSweep();
-    dolly = reduce ? 0 : inOut(clamp(heroP / 0.45, 0, 1));
+    dolly = reduce || window.LITE ? 0 : inOut(clamp(heroP / 0.45, 0, 1));
     const e = inOut(clamp((heroP - 0.3) / 0.7, 0, 1));
     stage.style.transform = `scale(${(1 - 0.54 * e).toFixed(4)})`;
     stage.style.clipPath = e > 0 ? "inset(2px)" : "";   // trims the bright hairline the scaled layers leave on the card edge
@@ -132,7 +132,7 @@
     corners.forEach((c) => { c.style.opacity = co; });
     $("khDim").style.opacity = (0.66 * clamp((heroP - 0.45) / 0.5, 0, 1)).toFixed(3);
     if (heroP > 0.04) setHover(null);
-    kick();
+    if (!window.LITE) kick();
     heroRaf = heroP !== goal || sweep !== sweepGoal ? requestAnimationFrame(heroPaint) : 0;
   }
   const heroKick = () => { if (!heroRaf) heroRaf = requestAnimationFrame(heroPaint); };

@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <script>document.documentElement.classList.add("loading"); setTimeout(() => document.documentElement.classList.remove("loading"), 18000);</script>
+<script>
+// phones and tablets get the light version: effects play once instead of being recalculated on every scroll frame,
+// and the address bar sliding in and out (a height-only resize) no longer re-measures the page
+window.LITE = matchMedia("(hover: none) and (pointer: coarse)").matches;
+if (LITE) {
+  document.documentElement.classList.add("lite");
+  let width = innerWidth;
+  addEventListener("resize", (e) => { if (innerWidth === width) e.stopImmediatePropagation(); width = innerWidth; });
+}
+</script>
 <noscript><style>.ld { display: none }</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Muhammad Adib Naziri · Backend &amp; Machine Learning</title>
@@ -975,6 +985,7 @@ body.in-room .nav, body.at-top .nav:not(:focus-within) { transform: translateY(-
 <link rel="stylesheet" href="assets/offline.css" />
 
 <link rel="stylesheet" href="assets/loader.css" />
+<link rel="stylesheet" href="assets/lite.css" />
 </head>
 <body class="at-top">
 
@@ -1920,6 +1931,12 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
   (function show(el) {
     const stage = el.querySelector(".wk-stage"), grid = el.querySelector(".wk-slots"), layers = [...el.querySelectorAll(".wk-layer")];
     const slots = [...el.querySelectorAll(".wk-slot")];
+    if (window.LITE) {
+      grid.classList.add("is-landed");
+      const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-on"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+      slots.forEach((sl) => seen.observe(sl));
+      return;
+    }
     const boxes = layers.map((l) => el.querySelector(`.wk-slot[data-key="${l.dataset.key}"] .wk-slot__box`));
     const pics = layers.map((l) => l.querySelector("img, video"));
     const N = layers.length, LOOK = 0.6, MOVE = 0.55, SHRINK = 0.7, TAIL = 0.35;   // screens of scroll per phase
