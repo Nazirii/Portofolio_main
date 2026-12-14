@@ -211,3 +211,6 @@
   .wk-show { z-index: 3; margin-top: -100svh; }
 }
 .wk-stage { box-shadow: 0 -24px 44px -22px rgb(0 0 0 / .5); }
+
+/* after HEMATON has landed there is no full-screen slide behind the grid, so the stage carries the paper itself */
+.wk-stage.is-done { background: var(--bg) radial-gradient(rgb(22 25 28 / .09) 1.3px, transparent 1.6px) 0 0 / 20px 20px; }
