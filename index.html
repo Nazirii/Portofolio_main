@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <script>document.documentElement.classList.add("loading"); setTimeout(() => document.documentElement.classList.remove("loading"), 18000);</script>
+<script>
+// touch screens: the address bar sliding in and out changes only the height. Re-measuring then would make the page
+// taller or shorter under the finger and everything below would jump, so that resize is ignored.
+window.TOUCH = matchMedia("(hover: none) and (pointer: coarse)").matches;
+if (TOUCH) {
+  let width = innerWidth;
+  addEventListener("resize", (e) => { if (innerWidth === width) e.stopImmediatePropagation(); width = innerWidth; });
+}
+</script>
 <noscript><style>.ld { display: none }</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Muhammad Adib Naziri · Backend &amp; Machine Learning</title>
@@ -1959,7 +1968,7 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
       const dt = now && last ? Math.min(50, now - last) : 16; last = now || 0;
       soft = soft === null ? target : soft + (target - soft) * (1 - Math.exp(-dt / 120));
       if (Math.abs(target - soft) < .002) soft = target; else raf = requestAnimationFrame(paint);
-      if (!done && soft === 1) { done = true; stage.classList.add("is-done"); clearTimeout(idle); idle = setTimeout(pack, 220); }
+      if (!done && soft === 1 && !window.TOUCH) { done = true; stage.classList.add("is-done"); clearTimeout(idle); idle = setTimeout(pack, 220); }
       const k = soft * soft * (3 - 2 * soft);                           // the same gentle start and stop in both directions
       const gy = roll * clamp((p - rollAt) / (roll / H || 1), 0, 1);     // the grid moves 1:1 with the scroll
       grid.style.transform = `translateY(${(-gy).toFixed(1)}px)`;
@@ -1976,15 +1985,16 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
       });
       // on the way down the other cards arrive together with the shrink, instead of switching on at the end
       const rest = clamp((soft - .6) / .4, 0, 1), own = clamp((soft - .78) / .22, 0, 1);
-      grid.classList.toggle("is-landed", done || rest > 0);
+      const landed = done || soft === 1;
+      grid.classList.toggle("is-landed", landed || rest > 0);
       grid.querySelectorAll(".bk__head").forEach((h) => { h.style.transition = done ? "" : "none"; h.style.opacity = done ? "" : rest; });
       slots.forEach((sl, i) => {                                       // a card is awake once landed and on screen
-        const near = tops[i] - gy < H * .88, want = done && near;
+        const near = tops[i] - gy < H * .88, want = landed && near;
         if (want !== on[i]) { on[i] = want; sl.classList.toggle("is-on", want); }
         const t = sl.dataset.key === "hematon" ? own : rest;
-        if (!done && near && t > 0) Object.assign(sl.style, { transition: "none", opacity: t, translate: `0 ${(1 - t) * 24}px`, scale: "1" });
+        if (!landed && near && t > 0) Object.assign(sl.style, { transition: "none", opacity: t, translate: `0 ${(1 - t) * 24}px`, scale: "1" });
         else if (sl.style.opacity !== "") {
-          if (!done) sl.style.cssText = "";
+          if (!landed) sl.style.cssText = "";
           else { sl.style.opacity = sl.style.translate = sl.style.scale = ""; requestAnimationFrame(() => { sl.style.transition = ""; }); }
         }
       });
