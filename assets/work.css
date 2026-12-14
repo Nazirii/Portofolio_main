@@ -203,6 +203,7 @@
 .bi h2 span { display: inline-block; }
 .bi h2 em { font-style: normal; color: var(--signal); }
 .bi img { position: absolute; left: 50%; top: 50%; width: clamp(150px, 19vw, 300px); max-width: none; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; box-shadow: 0 18px 40px -16px rgb(0 0 0 / .45); opacity: 0; will-change: transform; }
+@media (max-width: 639px) { .bi img { width: min(43vw, 22svh); border-radius: 10px; } .bi img:nth-of-type(n+9) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .bi { height: 100svh; } }
 
 /* SIPELITA rises over the "Let's Cook" screen as a card instead of scrolling up with it; builds-intro.js finishes the covers first */

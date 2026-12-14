@@ -1931,7 +1931,9 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
     const slots = [...el.querySelectorAll(".wk-slot")];
     const boxes = layers.map((l) => el.querySelector(`.wk-slot[data-key="${l.dataset.key}"] .wk-slot__box`));
     const pics = layers.map((l) => l.querySelector("img, video"));
-    const N = layers.length, LOOK = 0.6, MOVE = 0.55, SHRINK = 0.7, TAIL = 0.35;   // screens of scroll per phase
+    // touch screens do not tie the shrink to the finger: a short hold, then it plays by itself
+    const touch = window.TOUCH;
+    const N = layers.length, LOOK = touch ? 0.35 : 0.6, MOVE = 0.55, SHRINK = touch ? 0.15 : 0.7, TAIL = 0.35;   // screens of scroll per phase
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ease = (t) => 1 - Math.pow(1 - t, 3), io = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
@@ -1964,11 +1966,12 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
         if (i < N - 1 && q[i] > 0) return -dir(i) * q[i] * W;               // on its way out
         return 0;
       };
-      const target = done || reduce ? 1 : seg(p, shrinkAt, rollAt);
+      if (touch && !done && !reduce && p >= shrinkAt) land();
+      const target = done || reduce ? 1 : touch ? 0 : seg(p, shrinkAt, rollAt);
       const dt = now && last ? Math.min(50, now - last) : 16; last = now || 0;
-      soft = soft === null ? target : soft + (target - soft) * (1 - Math.exp(-dt / 120));
+      soft = soft === null ? target : soft + (target - soft) * (1 - Math.exp(-dt / (touch ? 180 : 120)));
       if (Math.abs(target - soft) < .002) soft = target; else raf = requestAnimationFrame(paint);
-      if (!done && soft === 1 && !window.TOUCH) { done = true; stage.classList.add("is-done"); clearTimeout(idle); idle = setTimeout(pack, 220); }
+      if (!done && soft === 1) land();
       const k = soft * soft * (3 - 2 * soft);                           // the same gentle start and stop in both directions
       const gy = roll * clamp((p - rollAt) / (roll / H || 1), 0, 1);     // the grid moves 1:1 with the scroll
       grid.style.transform = `translateY(${(-gy).toFixed(1)}px)`;
@@ -1985,20 +1988,21 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
       });
       // on the way down the other cards arrive together with the shrink, instead of switching on at the end
       const rest = clamp((soft - .6) / .4, 0, 1), own = clamp((soft - .78) / .22, 0, 1);
-      const landed = done || soft === 1;
+      const landed = soft === 1;
       grid.classList.toggle("is-landed", landed || rest > 0);
-      grid.querySelectorAll(".bk__head").forEach((h) => { h.style.transition = done ? "" : "none"; h.style.opacity = done ? "" : rest; });
-      slots.forEach((sl, i) => {                                       // a card is awake once landed and on screen
-        const near = tops[i] - gy < H * .88, want = landed && near;
+      grid.querySelectorAll(".bk__head").forEach((h) => { h.style.transition = landed ? "" : "none"; h.style.opacity = landed ? "" : rest; });
+      slots.forEach((sl, i) => {                                       // a card wakes once, the first time it is on screen
+        const near = tops[i] - gy < H * .88, want = on[i] || (landed && near);
         if (want !== on[i]) { on[i] = want; sl.classList.toggle("is-on", want); }
         const t = sl.dataset.key === "hematon" ? own : rest;
-        if (!landed && near && t > 0) Object.assign(sl.style, { transition: "none", opacity: t, translate: `0 ${(1 - t) * 24}px`, scale: "1" });
+        if (!want && near && t > 0) Object.assign(sl.style, { transition: "none", opacity: t, translate: `0 ${(1 - t) * 24}px`, scale: "1" });
         else if (sl.style.opacity !== "") {
-          if (!landed) sl.style.cssText = "";
+          if (!want) sl.style.cssText = "";
           else { sl.style.opacity = sl.style.translate = sl.style.scale = ""; requestAnimationFrame(() => { sl.style.transition = ""; }); }
         }
       });
     }
+    function land() { done = true; stage.classList.add("is-done"); clearTimeout(idle); idle = setTimeout(pack, 220); }
     // once landed, the scroll distance the shrink used is taken out while the page is at rest. The same pixels stay on
     // screen, and scrolling back up goes straight to "Let's Cook" with no replay and no empty stretch.
     function pack() {
@@ -2006,6 +2010,8 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
       const top = el.getBoundingClientRect().top, used = rollAt * innerHeight;
       const past = -top >= used, above = top >= innerHeight;
       if (!past && !above) return;
+      // on touch screens only while the section is still below the screen, so the page never has to move itself
+      if (touch && !above) return;
       packed = true;
       document.documentElement.style.overflowAnchor = "none";
       const y = scrollY;
