@@ -107,7 +107,7 @@
   let heroP = 0, sweep = 0, heroRaf = 0;
   const scrolled = () => -wrap.getBoundingClientRect().top;
   const heroTarget = () => clamp((scrolled() - innerHeight * 0.55) / (innerHeight * 1.65), 0, 1);
-  const sweepTarget = () => clamp((scrolled() - 8) / (innerHeight * 0.6), 0, 1);
+  const sweepTarget = () => window.LITE ? 1 : clamp((scrolled() - 8) / (innerHeight * 0.6), 0, 1);
   const ease = (from, goal) => (reduce || Math.abs(goal - from) < 0.0008 ? goal : from + (goal - from) * 0.14);
   // one vertical front travels across the word: orange first, white a quarter of the word behind
   function paintSweep() {

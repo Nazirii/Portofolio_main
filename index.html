@@ -1896,6 +1896,7 @@ requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
   let W = 0, H = 0, C = null, S = 1, raf = 0;
   new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add("is-in"); o.disconnect(); } }),
     { rootMargin: "0px 0px -30% 0px" }).observe(el);
+  if (window.LITE) return;
   const measure = () => {
     grid.style.transform = "none";
     W = stage.clientWidth; H = stage.clientHeight;
